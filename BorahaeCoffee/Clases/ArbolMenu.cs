@@ -177,5 +177,26 @@ namespace BorahaeCoffee.Clases
             }
             Console.WriteLine("  ✘ Categoria no encontrada.");
         }
+
+        string VarificarTexto(string cad)
+        {
+            while(!string.IsNullOrWhiteSpace(cad))
+            {
+                Console.WriteLine("Error capa 8");
+                cad = Console.ReadLine();
+            }
+            return cad;
+        }
+
+        int VarificarNumero(string cad)
+        {
+            int num;
+            while (int.TryParse(cad, out num))
+            {
+                Console.WriteLine("Error capa 8");
+                cad = Console.ReadLine();
+            }
+            return num;
+        }
     }
 }

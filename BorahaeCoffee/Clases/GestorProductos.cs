@@ -3,11 +3,8 @@ using BorahaeCoffee.Clases;
 
 namespace BorahaeCoffee.Clases
 {
-    // ============================================================
-    //  INTEGRANTE 1 - Lucero
+    //  1 - Lucero
     //  ESTRUCTURA: Lista Enlazada Simple
-    //  MODULO: Gestión de Productos del Menú
-    // ============================================================
     internal class GestorProductos
     {
         NodoProducto cabeza = null;

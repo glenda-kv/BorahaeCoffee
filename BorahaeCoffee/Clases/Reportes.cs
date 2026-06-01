@@ -3,9 +3,7 @@ using BorahaeCoffee.Clases;
 
 namespace BorahaeCoffee.Clases
 {
-    // ============================================================
     //  REPORTES GENERALES DEL SISTEMA
-    // ============================================================
     internal class Reportes
     {
         public void MostrarReporte(

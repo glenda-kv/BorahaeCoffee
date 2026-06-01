@@ -3,11 +3,7 @@ using BorahaeCoffee.Clases;
 
 namespace BorahaeCoffee.Clases
 {
-    // ============================================================
-    //  INTEGRANTE 4 - Ryan
-    //  ESTRUCTURA: Lista Doblemente Circular
-    //  MODULO: Categorías del Menú
-    // ============================================================
+    //  4 - Ryan
     internal class ListaCategorias
     {
         NodoCategoria inicio = null;
@@ -155,14 +151,6 @@ namespace BorahaeCoffee.Clases
             actual = inicio;
             Console.WriteLine("  ✔ Categoria eliminada.");
         }
-
-
-
-
-
-
-
-
 
         public string ObtenerNombreActual() 
         {

@@ -43,7 +43,7 @@ namespace BorahaeCoffee.Clases
     {
         public string Nombre;
         public bool EsCategoria;
-        public NodoArbol HijoIzquierdo = null;  
-        public NodoArbol HermanoDerecho = null; 
+        public NodoArbol NIzquierdo = null;  
+        public NodoArbol NDerecho = null; 
     }
 }

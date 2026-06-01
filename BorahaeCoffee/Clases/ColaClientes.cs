@@ -3,11 +3,8 @@ using BorahaeCoffee.Clases;
 
 namespace BorahaeCoffee.Clases
 {
-    // ============================================================
-    //  INTEGRANTE 2 - Karol
+    //  2 - Karol
     //  ESTRUCTURA: Cola (FIFO)
-    //  MODULO: Gestión de Clientes en Espera
-    // ============================================================
     internal class ColaClientes
     {
         NodoCliente frente = null;

@@ -3,11 +3,8 @@ using BorahaeCoffee.Clases;
 
 namespace BorahaeCoffee.Clases
 {
-    // ============================================================
-    //  INTEGRANTE 3 - Mihael
+    //  3 - Mihael
     //  ESTRUCTURA: Lista Doblemente Enlazada
-    //  MODULO: Historial de Ventas
-    // ============================================================
     internal class HistorialVentas
     {
         NodoVenta cabeza = null;

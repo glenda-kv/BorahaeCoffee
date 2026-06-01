@@ -3,11 +3,8 @@ using BorahaeCoffee.Clases;
 
 namespace BorahaeCoffee.Clases
 {
-    // ============================================================
-    //  INTEGRANTE 2 - Karol
+    //  2 - Karol
     //  ESTRUCTURA: Pila (LIFO)
-    //  MODULO: Función Deshacer
-    // ============================================================
     internal class PilaAcciones
     {
         NodoAccion top = null;

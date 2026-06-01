@@ -3,11 +3,8 @@ using BorahaeCoffee.Clases;
 
 namespace BorahaeCoffee.Clases
 {
-    // ============================================================
-    //  INTEGRANTE 3 - Mihael
+    //  3 - Mihael
     //  ESTRUCTURA: Lista Enlazada Simple
-    //  MODULO: Registro de Pedidos
-    // ============================================================
     internal class GestorPedidos
     {
         NodoPedido cabeza = null;

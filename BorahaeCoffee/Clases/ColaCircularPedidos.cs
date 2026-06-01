@@ -3,11 +3,8 @@ using BorahaeCoffee.Clases;
 
 namespace BorahaeCoffee.Clases
 {
-    // ============================================================
-    //  INTEGRANTE 3 - Mihael
+    //  3 - Mihael
     //  ESTRUCTURA: Cola Circular
-    //  MODULO: Pedidos en Preparación
-    // ============================================================
     internal class ColaCircularPedidos
     {
         NodoPedido frente = null;

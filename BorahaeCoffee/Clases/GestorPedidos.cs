@@ -47,6 +47,7 @@ namespace BorahaeCoffee.Clases
                 {
                     aux = aux.Siguiente;
                 }
+
                 aux.Siguiente = nuevo;
             }
 
@@ -54,11 +55,7 @@ namespace BorahaeCoffee.Clases
 
             Console.WriteLine($"\n  ✔ Pedido #{pedido.NumeroPedido} registrado | Total: Bs {pedido.Total:F2}");
 
-            Console.Write("\n  ¿Enviar a preparacion? (s/n): ");
-            if (Console.ReadLine().ToLower() == "s")
-            {
-                preparacion.AgregarPedidoPreparacion(pedido);
-            }
+            preparacion.AgregarPedidoPreparacion(pedido);
         }
 
         public void MostrarPedidos()
@@ -83,46 +80,58 @@ namespace BorahaeCoffee.Clases
             }
         }
 
-        public void CancelarPedido(PilaAcciones pila)
+        public void CancelarPedido(PilaAcciones pila, ColaCircularPedidos preparacion)
         {
             Console.WriteLine("\n  ╔══════════════════════════════╗");
             Console.WriteLine("  ║      CANCELAR PEDIDO         ║");
             Console.WriteLine("  ╚══════════════════════════════╝");
 
-            if (cabeza == null) 
-            { 
-                Console.WriteLine("  ⚠  No hay pedidos registrados."); 
-                return; 
-            }
-
-            Console.Write("  Numero de pedido a cancelar : ");
-            int num = int.Parse(Console.ReadLine());
-
-            if (cabeza.Dato.NumeroPedido == num)
+            if (cabeza == null)
             {
-                pila.GuardarAccion($"PEDIDO CANCELADO:#{cabeza.Dato.NumeroPedido}");
-
-                Console.WriteLine($"  ✔ Pedido #{num} cancelado.");
-
-                cabeza = cabeza.Siguiente;
+                Console.WriteLine("  ⚠  No hay pedidos registrados.");
                 return;
             }
 
-            NodoPedido aux = cabeza;
-            while (aux.Siguiente != null)
+            Console.Write("  Numero de pedido a cancelar: ");
+            int num = int.Parse(Console.ReadLine());
+
+            Pedido pedidoCancelado = null;
+
+            if (cabeza.Dato.NumeroPedido == num)
             {
-                if (aux.Siguiente.Dato.NumeroPedido == num)
-                {
-                    pila.GuardarAccion($"PEDIDO CANCELADO:#{aux.Siguiente.Dato.NumeroPedido}");
-
-                    Console.WriteLine($"  ✔ Pedido #{num} cancelado.");
-
-                    aux.Siguiente = aux.Siguiente.Siguiente;
-                    return;
-                }
-                aux = aux.Siguiente;
+                pedidoCancelado = cabeza.Dato;
+                cabeza = cabeza.Siguiente;
             }
-            Console.WriteLine("  ✘ Pedido no encontrado.");
+            else
+            {
+                NodoPedido aux = cabeza;
+
+                while (aux.Siguiente != null)
+                {
+                    if (aux.Siguiente.Dato.NumeroPedido == num)
+                    {
+                        pedidoCancelado = aux.Siguiente.Dato;
+                        aux.Siguiente = aux.Siguiente.Siguiente;
+                        break;
+                    }
+
+                    aux = aux.Siguiente;
+                }
+            }
+
+            if (pedidoCancelado == null)
+            {
+                Console.WriteLine("  ✘ Pedido no encontrado.");
+                return;
+            }
+
+            pedidoCancelado.Estado = "Cancelado";
+
+            preparacion.CancelarPedidoPreparacion(num);
+
+            pila.GuardarAccion($"PEDIDO CANCELADO:#{pedidoCancelado.NumeroPedido}");
+
+            Console.WriteLine($"  ✔ Pedido #{num} cancelado correctamente.");
         }
 
         public int ContarPedidos()

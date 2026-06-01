@@ -116,6 +116,50 @@ namespace BorahaeCoffee.Clases
             }
         }
 
+        public bool CancelarPedidoPreparacion(int numpedido)
+        {
+            if (frente == null)
+            {
+                return false;
+            }
+
+            if (frente == fin && frente.Dato.NumeroPedido == numpedido)
+            {
+                frente = null;
+                fin = null;
+                return true;
+            }
+
+            if (frente.Dato.NumeroPedido == numpedido)
+            {
+                frente = frente.Siguiente;
+                fin.Siguiente = frente;
+                return true;
+            }
+
+            NodoPedido aux = frente;
+
+            while (aux.Siguiente != frente)
+            {
+                if (aux.Siguiente.Dato.NumeroPedido == numpedido)
+                {
+                    if (aux.Siguiente == fin)
+                    {
+                        fin = aux;
+                    }
+
+                    aux.Siguiente = aux.Siguiente.Siguiente;
+                    fin.Siguiente = frente;
+
+                    return true;
+                }
+
+                aux = aux.Siguiente;
+            }
+
+            return false;
+        }
+
         public bool EstaVacia()
         {
             return frente == null;

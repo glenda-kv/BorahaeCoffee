@@ -249,7 +249,7 @@ namespace BorahaeCoffee
                         pedidos.MostrarPedidos();                       
                         break;
                     case 3: 
-                        pedidos.CancelarPedido(pila);                   
+                        pedidos.CancelarPedido(pila, preparacion);                   
                         break;
                     case 0: 
                         break;
